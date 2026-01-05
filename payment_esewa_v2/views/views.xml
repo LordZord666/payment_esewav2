@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="redirect_form" name="Esewa Payment Form">
+        <form id="checkoutForm" t-att-action="act_url" method="post">
+            <input t-att-value="amount" name="amount" />
+            <input value="0" name="tax_amount" />
+            <input t-att-value="amount" name="total_amount" />
+            <input t-att-value="reference" name="transaction_uuid" />
+            <input t-att-value="scd" name="product_code" />
+            <input name="product_service_charge" value="0" />
+            <input name="product_delivery_charge" value="0" />
+            <input t-att-value="su" name="success_url" />
+            <input t-att-value="fu" name="failure_url" />
+            <input name="signed_field_names"
+                value="total_amount,transaction_uuid,product_code" />
+            <input t-att-value="signature" name="signature" />
+        </form>
+    </template>
+
+    <record id="payment_provider_form" model="ir.ui.view">
+        <field name="name">Esewa v2 Provider Form</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form" />
+        <field name="arch" type="xml">
+            <group name="provider_credentials" position='inside'>
+                <group invisible="code != 'esewa-v2'">
+                    <field name="esewa_merchant_code" string='Merchant Code' />
+                </group>
+                <group invisible="code != 'esewa-v2'">
+                    <field name="esewa_secret_key" string='Secret Key' />
+                </group>
+            </group>
+        </field>
+    </record>
+
+
+</odoo>

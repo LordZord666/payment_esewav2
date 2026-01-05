@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_method_esewaV2" model="payment.method">
+        <field name="name">Esewa-V2</field>
+        <field name="code">esewa-v2</field>
+        <field name="sequence">1000</field>
+        <field name="active">True</field>
+        <field name="image" type="base64" file="payment_esewa_v2/static/img/icon.png" />
+        <field name="support_tokenization">False</field>
+        <field name="support_express_checkout">False</field>
+        <field name="support_refund">partial</field>
+    </record>
+    <record id="payment_providerr_esewa" model="payment.provider">
+        <field name="name">ESewa-V2</field>
+        <field name="code">esewa-v2</field>
+        <field name="redirect_form_view_id" ref="redirect_form" />
+        <field name="image_128" type="base64" file="payment_esewa_v2/static/img/icon.png" />
+        <field name="payment_method_ids"
+            eval="[Command.set([
+                      ref('payment_esewa_v2.payment_method_esewaV2'),
+                  ])]"
+        />
+    </record>
+</odoo>
